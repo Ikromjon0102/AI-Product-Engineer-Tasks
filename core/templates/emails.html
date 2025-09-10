@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetched Emails</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        tr:nth-child(even) { background-color: #fafafa; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Fetched Emails ({{ connected_email }})</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% else %}
+       <table>
+            <tr>
+                <th>Subject</th>
+                <th>Sender</th>
+                <th>Recipient</th>
+                <th>Snippet</th>
+                <th>Classification</th>
+                <th>Answer</th>
+            </tr>
+            {% for email in emails %}
+            <tr>
+                <td>{{ email.subject }}</td>
+                <td>{{ email.sender }}</td>
+                <td>{{ email.recipient }}</td>
+                <td>{{ email.snippet }}</td>
+                <td>{{ email.classification }}</td>
+                <td>{% if email.answer %}{{ email.answer }}{% else %}-{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    {% endif %}
+</body>
+</html>

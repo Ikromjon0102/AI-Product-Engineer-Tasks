@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Agent</title>
+</head>
+<body>
+    <h1>Customer Support Email Agent</h1>
+    <p>Welcome! Choose an action:</p>
+    <a href="{% url 'connect' %}">Connect Gmail</a><br>
+    <a href="{% url 'fetch_emails' %}">Last 5 email</a><br>
+    
+    <a href="{% url 'disconnect' %}">Disconnect Gmail</a>
+</body>
+</html>
